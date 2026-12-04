@@ -116,6 +116,26 @@
     color: var(--expresso);
     line-height: 1.2;
 }
+.projectStatus{
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.projectStatus--production{
+    background-color: #DCFCE7;
+    color: #14532D;
+}
+.projectStatus--planned{
+    background-color: #FEF3C7;
+    color: #713F12;
+}
+.projectStatus--development{
+    background-color: #DBEAFE;
+    color: #1E3A8A;
+}
 .projectsInfo p {
     font-family: var(--font-primary);
     font-size: 1rem;
@@ -154,14 +174,21 @@
     align-items: center;
     gap: 8px;
     padding: 12px 24px;
+    border: 0;
+    font: inherit;
     background-color: var(--eyebrown);
     border-radius: 10px;
     color:var(--platinum-silver);
     text-decoration: none;
     transition: background-color 0.3s ease;
 }
-.btn_projeto:hover{
+a.btn_projeto:hover{
     background-color: #935BB8;
+}
+.btn_projeto:disabled{
+    background-color: #D1D5DB;
+    color: #374151;
+    cursor: not-allowed;
 }
 .btn_github:focus-visible,.btn_projeto:focus-visible{
     outline: 3px solid #75429B;
@@ -268,13 +295,8 @@
         gap: 12px;
     }
     .btnLinks{
-        display: flex;
-       flex-direction: row;
-       flex-wrap: nowrap;
-       white-space: nowrap;
-       gap: 12px;
-       width: 100%;
-        
+        gap: 12px;
+        width: 100%;
     }
 }
 @media(max-width:600px){
