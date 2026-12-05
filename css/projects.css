@@ -102,6 +102,7 @@
 .cardProjeto figcaption{
     font-size: small;
 }
+.cardBuscaCep .buscaCepCaptureNote,
 .cardMeteo .meteoCaptureNote{
     display: block;
     margin-top: 4px;
@@ -109,6 +110,9 @@
     font-style: italic;
     color: #4c4652;
     text-align: left;
+}
+.cardBuscaCep .buscaCepCaptureNote{
+    color: var(--expresso);
 }
 .projectsInfo{
     display: flex;
