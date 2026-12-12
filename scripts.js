@@ -5,6 +5,30 @@ const track = document.querySelector(".carrosselTrack");
 const indicadores = document.querySelectorAll(".carrosselIindicators button");
 let indiceAtual = 0;
 
+const hero = document.getElementById("hero");
+const cabecalho = document.querySelector("header");
+
+if (hero && cabecalho) {
+    const viewportMobile = window.matchMedia("(max-width: 768px)");
+
+    function atualizarAlturaDisponivelDoHero() {
+        if (viewportMobile.matches) {
+            const inicioDoHero = hero.getBoundingClientRect().top + window.scrollY;
+            hero.style.setProperty("--hero-offset", `${inicioDoHero}px`);
+        }
+    }
+
+    window.addEventListener("resize", atualizarAlturaDisponivelDoHero);
+    window.screen.orientation?.addEventListener("change", atualizarAlturaDisponivelDoHero);
+
+    if (typeof ResizeObserver === "function") {
+        const observadorCabecalho = new ResizeObserver(atualizarAlturaDisponivelDoHero);
+        observadorCabecalho.observe(cabecalho);
+    }
+
+    atualizarAlturaDisponivelDoHero();
+}
+
 const formPrincipal =document.querySelector(".formPrincipal");
 const campoNome = document.getElementById("contact-name");
 const mensagens = document.getElementById("contact-text");

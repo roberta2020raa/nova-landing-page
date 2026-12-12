@@ -349,7 +349,7 @@ header{
         gap:32px;
     }
     .textHero h1{
-        font-size:clamp(2.5rem, 8vw, 3rem);
+        font-size:clamp(2rem, 8vw, 3rem);
     }
     #links{
         flex-direction: column;
@@ -357,7 +357,8 @@ header{
         gap:16px;
     }
     .hero{
-        min-height: 100svh;
+        min-height: max(0px, calc(100svh - var(--hero-offset, 0px)));
+        min-height: max(0px, calc(100dvh - var(--hero-offset, 0px)));
         height: auto;
         padding-block: 40px;
     }
